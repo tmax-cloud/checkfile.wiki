@@ -15,11 +15,9 @@ checkfile verify
 
 ## K8s에서의 사용 시나리오
 1. 이미지 빌드
-  - Case 1) CI/CD S2I 파이프라인을 통해 이미지를 빌드하는 경우  
-https://github.com/tmax-cloud/catalog/tree/sh-pilot/was#%EC%8B%A0%ED%95%9C-pilot-%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C 가이드를 참고하시면 됩니다.  
+  - Case 1) CI/CD S2I 파이프라인을 통해 이미지를 빌드하는 경우 [PoC 가이드](https://github.com/tmax-cloud/catalog/tree/sh-pilot/was#%EC%8B%A0%ED%95%9C-pilot-%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C)를 참고하시면 됩니다.  
 (해당 빌더 이미지들에 checkfile 바이너리가 포함돼있으며, 이미지 Build 과정 중 checkfile init을 수행함)
-  - Case 2) CI/CD S2I 파이프라인을 통하지 않은 이미지 빌드의 경우  
-https://github.com/cqbqdd11519/checkfile/releases/download/v0.0.4/checkfile 바이너리를 실행 가능하도록 해당 이미지에 포함해 빌드해야 합니다.
+  - Case 2) CI/CD S2I 파이프라인을 통하지 않은 이미지 빌드의 경우 [checkfile 바이너리](https://github.com/cqbqdd11519/checkfile/releases/download/v0.0.4/checkfile)를 실행 가능하도록 해당 이미지에 포함해 빌드해야 합니다.
 2. Deployment/Pod 설정
     1. 변조 감지 디렉토리 설정 (Case2의 경우만 설정)  
     컨테이너 env 설정에 CHECK_FILES 환경 변수 설정  
@@ -41,9 +39,19 @@ https://github.com/cqbqdd11519/checkfile/releases/download/v0.0.4/checkfile 바�
         <원래 컨테이너의 Command>
     ```
     3. LivenessProbe 설정  
-    주기적으로 checkfile verify를 실행해 파일 위/변조 감지  
-    (https://github.com/tmax-cloud/catalog/blob/269e7a6ea42b6ce0f92efea4d8b322ac67c9c83d/was/tomcat/tomcat-template.yaml#L135 참조)  
-    참고) `checkfile verify -o <Logstash 주소>` 실행 시 위/변조 감지 결과가 Logstash로 http post됨
+    주기적으로 checkfile verify를 실행해 파일 위/변조 감지 ([참조](https://github.com/tmax-cloud/catalog/blob/269e7a6ea42b6ce0f92efea4d8b322ac67c9c83d/was/tomcat/tomcat-template.yaml#L135))  
+    ex)
+    ```yaml
+              livenessProbe:
+                exec:
+                  command:
+                  - checkfile
+                  - verify
+                initialDelaySeconds: 5
+                periodSeconds: 5
+                failureThreshold: 1
+    ```
+    참고) `checkfile verify -o <Logstash 주소>:<http input plugin 포트>` 실행 시 위/변조 감지 결과가 Logstash로 http post됨
 
 
 ## 참고

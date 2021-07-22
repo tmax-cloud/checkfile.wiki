@@ -56,7 +56,8 @@ checkfile verify
 
 ## 참고
 ### 로그
-로그의 경우 Logstash로 HTTP Post할 수 있도록 개발되어 있습니다. 이를 위해서는 Logstash에 http input 플러그인 설치가 필요합니다.
+로그의 경우 stdout 또는 파일로 출력하거나 Logstash로 HTTP Post할 수 있도록 개발되어 있습니다. (Default: stdout 출력)  
+Logstash로의 전송을 위해서는 Logstash에 http input 플러그인 설치가 필요합니다.
 
 로그는 json 형태이며 포맷은 다음과 같습니다.
 > - isTampered (bool) : 타겟 파일 중 변조된 파일이 있는지 여부  

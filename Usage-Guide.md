@@ -51,7 +51,8 @@ checkfile verify
                 periodSeconds: 5
                 failureThreshold: 1
     ```
-    참고) `checkfile verify -o <Logstash 주소>:<http input plugin 포트>` 실행 시 위/변조 감지 결과가 Logstash로 http post됨
+    참고) `checkfile verify -o <Logstash 주소>:<http input plugin 포트>` 실행 시 위/변조 감지 결과가 Logstash로 http post됨  
+    참고) `checkfile verify -o <Logstash 주소>:<http input plugin 포트> -o <Fluentd 주소>:<http input plugin 포트>` 실행 시 위/변조 감지 결과가 Logstash와 Fluentd로 http post됨
 
 
 ## 참고
